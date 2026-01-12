@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQL Cheatsheet - Complete Reference Guide</title>
+    <link rel="stylesheet" href="styles.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div class="background-grid"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <span class="logo-icon">⚡</span>
+                <h1>SQL<span class="highlight">Cheatsheet</span></h1>
+            </div>
+            <p class="tagline">Your Complete SQL Reference Guide</p>
+        </div>
+        <nav class="quick-nav">
+            <a href="#basics" class="nav-btn">Basics</a>
+            <a href="#major" class="nav-btn active">Major Commands</a>
+            <a href="#joins" class="nav-btn">Joins</a>
+            <a href="#functions" class="nav-btn">Functions</a>
+            <a href="#minor" class="nav-btn">Minor Commands</a>
+            <a href="#subqueries" class="nav-btn">Subqueries</a>
+            <a href="#constraints" class="nav-btn">Constraints</a>
+            <a href="#tips" class="nav-btn">Tips</a>
+        </nav>
+    </header>
+
+    <main class="container">
+
+        <!-- SQL Basics Section -->
+        <section id="basics" class="section">
+            <div class="section-header">
+                <h2>📚 SQL Basics</h2>
+                <span class="badge">Getting Started</span>
+            </div>
+
+            <div class="cards-grid">
+
+                <!-- SELECT ALL -->
+                <div class="card" data-category="basic">
+                    <div class="card-header">
+                        <h3>SELECT *</h3>
+                        <span class="tag query">Basic</span>
+                    </div>
+                    <p class="description">Select all columns from a table</p>
+                    <div class="code-block">
+                        <pre><code><span class="keyword">SELECT</span> * <span class="keyword">FROM</span> table_name;</code></pre>
+                    </div>
+                    <div class="note">
+                        <strong>💡 Tip:</strong> Avoid using * in production, specify columns instead
+                    </div>
+                </div>
+
+                <!-- USE DATABASE -->
+                <div class="card" data-category="basic">
+                    <div class="card-header">
+                        <h3>USE DATABASE</h3>
+                        <span class="tag basic">Basic</span>
+                    </div>
+                    <p class="description">Switch to a specific database</p>
+                    <div class="code-block">
+                        <pre><code><span class="keyword">USE</span> database_name;</code></pre>
+                    </div>
+                    <div class="examples">
+                        <div class="example">
+                            <span class="example-label">Example:</span>
+                            <code>USE myapp_production;</code>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SHOW DATABASES -->
+                <div class="card" data-category="basic">
+                    <div class="card-header">
+                        <h3>SHOW DATABASES</h3>
+                        <span class="tag basic">Basic</span>
+                    </div>
+                    <p class="description">List all available databases</p>
+                    <div class="code-block">
+                        <pre><code><span class="keyword">SHOW DATABASES</span>;
+
+<span class="comment">-- PostgreSQL equivalent</span>
+<span class="keyword">\l</span></code></pre>
+                    </div>
+                </div>
+
+                <!-- SHOW TABLES -->
+                <div class="card" data-category="basic">
+                    <div class="card-header">
+                        <h3>SHOW TABLES</h3>
+                        <span class="tag basic">Basic</span>
+                    </div>
+                    <p class="description">List all tables in current database</p>
+                    <div class="code-block">
+                        <pre><code><span class="keyword">SHOW TABLES</span>;
+
+<span class="comment">-- PostgreSQL equivalent</span>
+<span class="keyword">\dt</span></code></pre>
+                    </div>
+                </div>
+
+                <!-- DESCRIBE -->
+                <div class="card" data-category="basic">
+                    <div class="card-header">
+                        <h3>DESCRIBE / DESC</h3>
+                        <span class="tag basic">Basic</span>
+                    </div>
+                    <p class="description">Show table structure and columns</p>
+                    <div class="code-block">
+                        <pre><code><span class="keyword">DESCRIBE</span> table_name;
+<span class="comment">-- or</span>
+<span class="keyword">DESC</span> table_name;
+
+<span class="comment">-- PostgreSQL equivalent</span>
+<span class="keyword">\d</span> table_name</code></pre>
+                    </div>
+                </div>
+
+                <!-- Aliases -->
+                <div class="card" data-category="basic">
+                    <div class="card-header">
+                        <h3>AS (Aliases)</h3>
+                        <span class="tag query">Basic</span>
+                    </div>
+                    <p class="description">Rename columns or tables temporarily</p>
+                    <div class="code-block">
+                        <pre><code><span class="comment">-- Column alias</span>
+<span class="keyword">SELECT</span> first_name <span class="keyword">AS</span> name
+<span class="keyword">FROM</span> users;
+
+<span class="comment">-- Table alias</span>
+<span class="keyword">SELECT</span> u.name
+<span class="keyword">FROM</span> users <span class="keyword">AS</span> u;</code></pre>
+                    </div>
+                </div>
+
+                <!-- Comments -->
+                <div class="card" data-category="basic">
+                    <div class="card-header">
+                        <h3>Comments</h3>
+                        <span class="tag basic">Basic</span>
+                    </div>
+                    <p class="description">Add notes to your SQL code</p>
+                    <div class="code-block">
+                        <pre><code><span class="comment">-- This is a single line comment</span>
+
+<span class="comment">/* This is a
+   multi-line comment */</span>
+
+<span class="keyword">SELECT</span> * <span class="keyword">FROM</span> users; <span class="comment">-- inline</span></code></pre>
+                    </div>
+                </div>
+
+                <!-- NULL Handling -->
+                <div class="card" data-category="basic">
+                    <div class="card-header">
+                        <h3>IS NULL / IS NOT NULL</h3>
+                        <span class="tag filter">Filter</span>
+                    </div>
+                    <p class="description">Check for NULL values</p>
+                    <div class="code-block">
+                        <pre><code><span class="keyword">SELECT</span> * <span class="keyword">FROM</span> users
+<span class="keyword">WHERE</span> email <span class="keyword">IS NULL</span>;
+
+<span class="keyword">SELECT</span> * <span class="keyword">FROM</span> users
+<span class="keyword">WHERE</span> email <span class="keyword">IS NOT NULL</span>;</code></pre>
+                    </div>
+                    <div class="note">
+                        <strong>Note:</strong> Never use = NULL, always use IS NULL
+                    </div>
+                </div>
+
+                <!-- AND / OR -->
+                <div class="card" data-category="basic">
+                    <div class="card-header">
+                        <h3>AND / OR / NOT</h3>
+                        <span class="tag filter">Logic</span>
+                    </div>
+                    <p class="description">Combine multiple conditions</p>
+                    <div class="code-block">
+                        <pre><code><span class="keyword">SELECT</span> * <span class="keyword">FROM</span> products
+<span class="keyword">WHERE</span> price > 100
+  <span class="keyword">AND</span> category = <span class="string">'Electronics'</span>;
+
+<span class="keyword">WHERE</span> status = <span class="string">'active'</span>
+  <span class="keyword">OR</span> status = <span class="string">'pending'</span>;
+
+<span class="keyword">WHERE NOT</span> deleted;</code></pre>
+                    </div>
+                </div>
+
+                <!-- DISTINCT COUNT -->
+                <div class="card" data-category="basic">
+                    <div class="card-header">
+                        <h3>COUNT DISTINCT</h3>
+                        <span class="tag aggregate">Aggregate</span>
+                    </div>
+                    <p class="description">Count unique values</p>
+                    <div class="code-block">
+                        <pre><code><span class="keyword">SELECT</span> <span class="function">COUNT</span>(<span class="keyword">DISTINCT</span> country)
+<span class="keyword">FROM</span> customers;</code></pre>
+                    </div>
+                    <div class="examples">
+                        <div class="example">
+                            <span class="example-label">Result:</span>
+                            <code>Returns number of unique countries</code>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Major Commands Section -->
+        <section id="major" class="section">
+            <div class="section-header">
+                <h2>🔥 Major Commands</h2>
+                <span class="badge">Essential</span>
+            </div>
+
+            <div class="cards-grid">
+
+                <!-- SELECT -->
+                <div class="card" data-category="query">
+                    <div class="card-header">
+                        <h3>SELECT</h3>
+                        <span class="tag query">Query</span>
+                    </div>
+                    <p class="description">Retrieve data from one or more tables</p>
+                    <div class="code-block">
+                        <pre><code><span class="keyword">SELECT</span> column1, column2
+<span class="keyword">FROM</span> table_name
+<span class="keyword">WHERE</span> condition;</code></pre>
+                    </div>
+                    <div class="examples">
+                        <div class="example">
+                            <span class="example-label">Example:</span>
+                            <code>SELECT name, age FROM users WHERE age > 18;</code>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SELECT DISTINCT -->
+                <div class="card" data-category="query">
+                    <div class="card-header">
+                        <h3>SELECT DISTINCT</h3>
+                        <span class="tag query">Query</span>
+                    </div>
+                    <p class="description">Return only unique values</p>
+                    <div class="code-block">
+                        <pre><code><span class="keyword">SELECT DISTINCT</span> column_name
+<span class="keyword">FROM</span> table_name;</code></pre>
+                    </div>
+                    <div class="examples">
+                        <div class="example">
+                            <span class="example-label">Example:</span>
+                            <code>SELECT DISTINCT country FROM customers;</code>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- INSERT -->
+                <div class="card" data-category="modify">
+                    <div class="card-header">
+                        <h3>INSERT INTO</h3>
+                        <span class="tag modify">Modify</span>
+                    </div>
+                    <p class="description">Add new records to a table</p>
+                    <div class="code-block">
+                        <pre><code><span class="keyword">INSERT INTO</span> table_name (col1, col2)
+<span class="keyword">VALUES</span> (<span class="string">'value1'</span>, <span class="string">'value2'</span>);</code></pre>
+                    </div>
+                    <div class="examples">
+                        <div class="example">
+                            <span class="example-label">Example:</span>
+                            <code>INSERT INTO users (name, email) VALUES ('John', 'john@email.com');</code>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- UPDATE -->
+                <div class="card" data-category="modify">
+                    <div class="card-header">
+                        <h3>UPDATE</h3>
+                        <span class="tag modify">Modify</span>
+                    </div>
+                    <p class="description">Modify existing records in a table</p>
+                    <div class="code-block">
+                        <pre><code><span class="keyword">UPDATE</span> table_name
+<span class="keyword">SET</span> column1 = value1
+<span class="keyword">WHERE</span> condition;</code></pre>
+                    </div>
+                    <div class="examples">
+                        <div class="example">
+                            <span class="example-label">Example:</span>
+                            <code>UPDATE users SET age = 25 WHERE id = 1;</code>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DELETE -->
+                <div class="card" data-category="modify">
+                    <div class="card-header">
+                        <h3>DELETE</h3>
+                        <span class="tag danger">Delete</span>
+                    </div>
+                    <p class="description">Remove records from a table</p>
+                    <div class="code-block">
+                        <pre><code><span class="keyword">DELETE FROM</span> table_name
+<span class="keyword">WHERE</span> condition;</code></pre>
+                    </div>
+                    <div class="examples">
+                        <div class="example">
+                            <span class="example-label">⚠️ Warning:</span>
+                            <code>DELETE FROM users WHERE id = 5;</code>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- WHERE Clause -->
+                <div class="card" data-category="filter">
+                    <div class="card-header">
+                        <h3>WHERE</h3>
+                        <span class="tag filter">Filter</span>
+                    </div>
+                    <p class="description">Filter records based on conditions</p>
+                    <div class="code-block">
+                        <pre><code><span class="keyword">SELECT</span> * <span class="keyword">FROM</span> table
+<span class="keyword">WHERE</span> column = <span class="string">'value'</span>
+<span class="keyword">AND/OR</span> other_condition;</code></pre>
+                    </div>
+                    <div class="operators">
+                        <span class="op">=</span>
+                        <span class="op">&lt;&gt;</span>
+                        <span class="op">&gt;</span>
+                        <span class="op">&lt;</span>
+                        <span class="op">&gt;=</span>
+                        <span class="op">&lt;=</span>
+                        <span class="op">BETWEEN</span>
+                        <span class="op">LIKE</span>
+                        <span class="op">IN</span>
+                    </div>
+                </div>
+
+                <!-- ORDER BY -->
+                <div class="card" data-category="query">
+                    <div class="card-header">
+                        <h3>ORDER BY</h3>
+                        <span class="tag query">Query</span>
+                    </div>
+                    <p class="description">Sort the result set</p>
+                    <div class="code-block">
+                        <pre><code><span class="keyword">SELECT</span> * <span class="keyword">FROM</span> table_name
+<span class="keyword">ORDER BY</span> column1 <span class="keyword">ASC</span>,
+         column2 <span class="keyword">DESC</span>;</code></pre>
+                    </div>
+                    <div class="examples">
+                        <div class="example">
+                            <span class="example-label">Example:</span>
+                            <code>SELECT * FROM products ORDER BY price DESC;</code>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GROUP BY -->
+                <div class="card" data-category="aggregate">
+                    <div class="card-header">
+                        <h3>GROUP BY</h3>
+                        <span class="tag aggregate">Aggregate</span>
+                    </div>
+                    <p class="description">Group rows with same values</p>
+                    <div class="code-block">
+                        <pre><code><span class="keyword">SELECT</span> column, <span class="function">COUNT</span>(*)
+<span class="keyword">FROM</span> table_name
+<span class="keyword">GROUP BY</span> column;</code></pre>
+                    </div>
+                    <div class="examples">
+                        <div class="example">
+                            <span class="example-label">Example:</span>
+                            <code>SELECT country, COUNT(*) FROM users GROUP BY country;</code>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- HAVING -->
+                <div class="card" data-category="filter">
+                    <div class="card-header">
+                        <h3>HAVING</h3>
+                        <span class="tag filter">Filter</span>
+                    </div>
+                    <p class="description">Filter groups (used with GROUP BY)</p>
+                    <div class="code-block">
+                        <pre><code><span class="keyword">SELECT</span> column, <span class="function">COUNT</span>(*)
+<span class="keyword">FROM</span> table
+<span class="keyword">GROUP BY</span> column
+<span class="keyword">HAVING</span> <span class="function">COUNT</span>(*) > 5;</code></pre>
+                    </div>
+                    <div class="note">
+                        <strong>Note:</strong> WHERE filters rows before grouping, HAVING filters after grouping
+                    </div>
+                </div>
+
+                <!-- LIMIT -->
+                <div class="card" data-category="query">
+                    <div class="card-header">
+                        <h3>LIMIT / TOP</h3>
+                        <span class="tag query">Query</span>
+                    </div>
+                    <p class="description">Limit number of returned records</p>
+                    <div class="code-block">
+                        <pre><code><span class="comment">-- MySQL / PostgreSQL</span>
+<span class="keyword">SELECT</span> * <span class="keyword">FROM</span> table <span class="keyword">LIMIT</span> 10;
+
+<span class="comment">-- SQL Server</span>
+<span class="keyword">SELECT TOP</span> 10 * <span class="keyword">FROM</span> table;</code></pre>
+                    </div>
+                </div>
+
+                <!-- OFFSET -->
+                <div class="card" data-category="query">
+                    <div class="card-header">
+                        <h3>OFFSET</h3>
+                        <span class="tag query">Query</span>
+                    </div>
+                    <p class="description">Skip a number of rows (pagination)</p>
+                    <div class="code-block">
+                        <pre><code><span class="keyword">SELECT</span> * <span class="keyword">FROM</span> table_name
+<span class="keyword">LIMIT</span> 10 <span class="keyword">OFFSET</span> 20;</code></pre>
+                    </div>
+                    <div class="examples">
+                        <div class="example">
+                            <span class="example-label">Use Case:</span>
+                            <code>Page 3 with 10 items per page</code>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- LIKE -->
+                <div class="card" data-category="filter">
+                    <div class="card-header">
+                        <h3>LIKE</h3>
+                        <span class="tag filter">Filter</span>
+                    </div>
+                    <p class="description">Pattern matching in WHERE clause</p>
+                    <div class="code-block">
+                        <pre><code><span class="keyword">SELECT</span> * <span class="keyword">FROM</span> table
+<span class="keyword">WHERE</span> column <span class="keyword">LIKE</span> <span class="string">'pattern'</span>;</code></pre>
+                    </div>
+                    <div class="wildcards">
+                        <div class="wildcard"><code>%</code> Zero or more characters</div>
+                        <div class="wildcard"><code>_</code> Single character</div>
+                    </div>
+                    <div class="examples">
+                        <code>'a%'</code> starts with 'a' • <code>'%a'</code> ends with 'a' • <code>'%or%'</code>
+                        contains 'or'
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- JOINS Section -->
+        <section id="joins" class="section">
+            <div class="section-header">
+                <h2>🔗 JOIN Operations</h2>
+                <span class="badge">Combine Tables</span>
+            </div>
+
+            <div class="join-visual">
+                <div class="join-diagrams">
+                    <div class="join-item">
+                        <div class="venn-diagram inner">
+                            <div class="circle left"></div>
+                            <div class="circle right"></div>
+                            <div class="intersection"></div>
+                        </div>
+                        <span>INNER JOIN</span>
+                    </div>
+                    <div class="join-item">
+                        <div class="venn-diagram left-join">
+                            <div class="circle left active"></div>
+                            <div class="circle right"></div>
+                        </div>
+                        <span>LEFT JOIN</span>
+                    </div>
+                    <div class="join-item">
+                        <div class="venn-diagram right-join">
+                            <div class="circle left"></div>
+                            <div class="circle right active"></div>
+                        </div>
+                        <span>RIGHT JOIN</span>
+                    </div>
+                    <div class="join-item">
+                        <div class="venn-diagram full-join">
+                            <div class="circle left active"></div>
+                            <div class="circle right active"></div>
+                        </div>
+                        <span>FULL JOIN</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cards-grid">
+
+                <!-- INNER JOIN -->
+                <div class="card" data-category="join">
+                    <div class="card-header">
+                        <h3>INNER JOIN</h3>
+                        <span class="tag join">Join</span>
+                    </div>
+                    <p class="description">Returns matching records from both tables</p>
+                    <div class="code-block">
+                        <pre><code><span class="keyword">SELECT</span> a.col, b.col
+<span class="keyword">FROM</span> table_a a
+<span class="keyword">INNER JOIN</span> table_b b
+<span class="keyword">ON</span> a.id = b.a_id;</code></pre>
+                    </div>
+                </div>
+
+                <!-- LEFT JOIN -->
+                <div class="card" data-category="join">
+                    <div class="card-header">
+                        <h3>LEFT JOIN</h3>
+                        <span class="tag join">Join</span>
+                    </div>
+                    <p class="description">All records from left table + matching from right</p>
+                    <div class="code-block">
+                        <pre><code><span class="keyword">SELECT</span> a.col, b.col
+<span class="keyword">FROM</span> table_a a
+<span class="keyword">LEFT JOIN</span> table_b b
+<span class="keyword">ON</span> a.id = b.a_id;</code></pre>
+                    </div>
+                </div>
+
+                <!-- RIGHT JOIN -->
+                <div class="card" data-category="join">
+                    <div class="card-header">
+                        <h3>RIGHT JOIN</h3>
+                        <span class="tag join">Join</span>
+                    </div>
+                    <p class="description">All records from right table + matching from left</p>
+                    <div class="code-block">
+                        <pre><code><span class="keyword">SELECT</span> a.col, b.col
+<span class="keyword">FROM</span> table_a a
+<span class="keyword">RIGHT JOIN</span> table_b b
+<span class="keyword">ON</span> a.id = b.a_id;</code></pre>
+                    </div>
+                </div>
+
+                <!-- FULL OUTER JOIN -->
+                <div class="card" data-category="join">
+                    <div class="card-header">
+                        <h3>FULL OUTER JOIN</h3>
+                        <span class="tag join">Join</span>
+                    </div>
+                    <p class="description">All records when there's a match in either table</p>
+                    <div class="code-block">
+                        <pre><code><span class="keyword">SELECT</span> a.col, b.col
+<span class="keyword">FROM</span> table_a a
+<span class="keyword">FULL OUTER JOIN</span> table_b b
+<span class="keyword">ON</span> a.id = b.a_id;</code></pre>
+                    </div>
+                </div>
+
+                <!-- CROSS JOIN -->
+                <div class="card" data-category="join">
+                    <div class="card-header">
+                        <h3>CROSS JOIN</h3>
+                        <span class="tag join">Join</span>
+                    </div>
+                    <p class="description">Cartesian product of both tables</p>
+                    <div class="code-block">
+                        <pre><code><span class="keyword">SELECT</span> a.col, b.col
+<span class="keyword">FROM</span> table_a a
+<span class="keyword">CROSS JOIN</span> table_b b;</code></pre>
+                    </div>
+                    <div class="note">
+                        <strong>⚠️ Warning:</strong> Can produce very large result sets!
+                    </div>
+                </div>
+
+                <!-- SELF JOIN -->
+                <div class="card" data-category="join">
+                    <div class="card-header">
+                        <h3>SELF JOIN</h3>
+                        <span class="tag join">Join</span>
+                    </div>
+                    <p class="description">Join a table with itself</p>
+                    <div class="code-block">
+                        <pre><code><span class="keyword">SELECT</span> a.name, b.name
+<span class="keyword">FROM</span> employees a
+<span class="keyword">JOIN</span> employees b
+<span class="keyword">ON</span> a.manager_id = b.id;</code></pre>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Functions Section -->
+        <section id="functions" class="section">
+            <div class="section-header">
+                <h2>📊 SQL Functions</h2>
+                <span class="badge">Built-in</span>
+            </div>
+
+            <div class="function-grid">
+
+                <!-- Aggregate Functions -->
+                <div class="function-category">
+                    <h4>📈 Aggregate Functions</h4>
+                    <div class="function-list">
+                        <div class="function-item">
+                            <code class="func-name">COUNT()</code>
+                            <span class="func-desc">Number of rows</span>
+                            <code class="func-example">SELECT COUNT(*) FROM users;</code>
+                        </div>
+                        <div class="function-item">
+                            <code class="func-name">SUM()</code>
+                            <span class="func-desc">Total sum of values</span>
+                            <code class="func-example">SELECT SUM(amount) FROM orders;</code>
+                        </div>
+                        <div class="function-item">
+                            <code class="func-name">AVG()</code>
+                            <span class="func-desc">Average value</span>
+                            <code class="func-example">SELECT AVG(price) FROM products;</code>
+                        </div>
+                        <div class="function-item">
+                            <code class="func-name">MIN()</code>
+                            <span class="func-desc">Minimum value</span>
+                            <code class="func-example">SELECT MIN(age) FROM users;</code>
+                        </div>
+                        <div class="function-item">
+                            <code class="func-name">MAX()</code>
+                            <span class="func-desc">Maximum value</span>
+                            <code class="func-example">SELECT MAX(salary) FROM employees;</code>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- String Functions -->
+                <div class="function-category">
+                    <h4>📝 String Functions</h4>
+                    <div class="function-list">
+                        <div class="function-item">
+                            <code class="func-name">CONCAT()</code>
+                            <span class="func-desc">Combine strings</span>
+                            <code class="func-example">SELECT CONCAT(first, ' ', last);</code>
+                        </div>
+                        <div class="function-item">
+                            <code class="func-name">LENGTH()</code>
+                            <span class="func-desc">String length</span>
+                            <code class="func-example">SELECT LENGTH(name) FROM users;</code>
+                        </div>
+                        <div class="function-item">
+                            <code class="func-name">UPPER()</code>
+                            <span class="func-desc">Convert to uppercase</span>
+                            <code class="func-example">SELECT UPPER(name) FROM users;</code>
+                        </div>
+                        <div class="function-item">
+                            <code class="func-name">LOWER()</code>
+                            <span class="func-desc">Convert to lowercase</span>
+                            <code class="func-example">SELECT LOWER(email) FROM users;</code>
+                        </div>
+                        <div class="function-item">
+                            <code class="func-name">SUBSTRING()</code>
+                            <span class="func-desc">Extract part of string</span>
+                            <code class="func-example">SELECT SUBSTRING(name, 1, 3);</code>
+                        </div>
+                        <div class="function-item">
+                            <code class="func-name">TRIM()</code>
+                            <span class="func-desc">Remove whitespace</span>
+                            <code class="func-example">SELECT TRIM(name) FROM users;</code>
+                        </div>
+                        <div class="function-item">
+                            <code class="func-name">REPLACE()</code>
+                            <span class="func-desc">Replace substring</span>
+                            <code class="func-example">SELECT REPLACE(text, 'old', 'new');</code>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Date Functions -->
+                <div class="function-category">
+                    <h4>📅 Date Functions</h4>
+                    <div class="function-list">
+                        <div class="function-item">
+                            <code class="func-name">NOW()</code>
+                            <span class="func-desc">Current date and time</span>
+                            <code class="func-example">SELECT NOW();</code>
+                        </div>
+                        <div class="function-item">
+                            <code class="func-name">CURDATE()</code>
+                            <span class="func-desc">Current date</span>
+                            <code class="func-example">SELECT CURDATE();</code>
+                        </div>
+                        <div class="function-item">
+                            <code class="func-name">YEAR()</code>
+                            <span class="func-desc">Extract year</span>
+                            <code class="func-example">SELECT YEAR(created_at) FROM orders;</code>
+                        </div>
+                        <div class="function-item">
+                            <code class="func-name">MONTH()</code>
+                            <span class="func-desc">Extract month</span>
+                            <code class="func-example">SELECT MONTH(date) FROM events;</code>
+                        </div>
+                        <div class="function-item">
+                            <code class="func-name">DAY()</code>
+                            <span class="func-desc">Extract day</span>
+                            <code class="func-example">SELECT DAY(birthday) FROM users;</code>
+                        </div>
+                        <div class="function-item">
+                            <code class="func-name">DATEDIFF()</code>
+                            <span class="func-desc">Difference between dates</span>
+                            <code class="func-example">SELECT DATEDIFF(end, start);</code>
+                        </div>
+                        <div class="function-item">
+                            <code class="func-name">DATE_ADD()</code>
+                            <span class="func-desc">Add interval to date</span>
+                            <code class="func-example">DATE_ADD(date, INTERVAL 7 DAY);</code>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Numeric Functions -->
+                <div class="function-category">
+                    <h4>🔢 Numeric Functions</h4>
+                    <div class="function-list">
+                        <div class="function-item">
+                            <code class="func-name">ROUND()</code>
+                            <span class="func-desc">Round to decimals</span>
+                            <code class="func-example">SELECT ROUND(price, 2);</code>
+                        </div>
+                        <div class="function-item">
+                            <code class="func-name">FLOOR()</code>
+                            <span class="func-desc">Round down</span>
+                            <code class="func-example">SELECT FLOOR(4.7); -- Returns 4</code>
+                        </div>
+                        <div class="function-item">
+                            <code class="func-name">CEIL()</code>
+                            <span class="func-desc">Round up</span>
+                            <code class="func-example">SELECT CEIL(4.2); -- Returns 5</code>
+                        </div>
+                        <div class="function-item">
+                            <code class="func-name">ABS()</code>
+                            <span class="func-desc">Absolute value</span>
+                            <code class="func-example">SELECT ABS(-10); -- Returns 10</code>
+                        </div>
+                        <div class="function-item">
+                            <code class="func-name">MOD()</code>
+                            <span class="func-desc">Modulo/Remainder</span>
+                            <code class="func-example">SELECT MOD(10, 3); -- Returns 1</code>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- DDL Section -->
+        <section id="minor" class="section">
+            <div class="section-header">
+                <h2>🛠️ DDL & Minor Commands</h2>
+                <span class="badge secondary">Database Structure</span>
+            </div>
+
+            <div class="cards-grid">
+
+                <!-- CREATE DATABASE -->
+                <div class="card" data-category="ddl">
+                    <div class="card-header">
+                        <h3>CREATE DATABASE</h3>
+                        <span class="tag ddl">DDL</span>
+                    </div>
+                    <p class="description">Create a new database</p>
+                    <div class="code-block">
+                        <pre><code><span class="keyword">CREATE DATABASE</span> database_name;</code></pre>
+                    </div>
+                </div>
+
+                <!-- DROP DATABASE -->
+                <div class="card" data-category="ddl">
+                    <div class="card-header">
+                        <h3>DROP DATABASE</h3>
+                        <span class="tag danger">Danger</span>
+                    </div>
+                    <p class="description">Delete entire database</p>
+                    <div class="code-block">
+                        <pre><code><span class="keyword">DROP DATABASE</span> database_name;</code></pre>
+                    </div>
+                    <div class="note warning">
+                        <strong>⚠️ Irreversible!</strong> All data will be lost
+                    </div>
+                </div>
+
+                <!-- CREATE TABLE -->
+                <div class="card" data-category="ddl">
+                    <div class="card-header">
+                        <h3>CREATE TABLE</h3>
+                        <span class="tag ddl">DDL</span>
+                    </div>
+                    <p class="description">Create a new table with columns</p>
+                    <div class="code-block">
+                        <pre><code><span class="keyword">CREATE TABLE</span> users (
+  id <span class="type">INT</span> <span class="keyword">PRIMARY KEY</span>,
+  name <span class="type">VARCHAR</span>(100),
+  email <span class="type">VARCHAR</span>(255) <span class="keyword">UNIQUE</span>,
+  created_at <span class="type">TIMESTAMP</span>
+);</code></pre>
+                    </div>
+                </div>
+
+                <!-- DROP TABLE -->
+                <div class="card" data-category="ddl">
+                    <div class="card-header">
+                        <h3>DROP TABLE</h3>
+                        <span class="tag danger">Danger</span>
+                    </div>
+                    <p class="description">Delete table and all its data</p>
+                    <div class="code-block">
+                        <pre><code><span class="keyword">DROP TABLE</span> table_name;
+
+<span class="comment">-- Safe version</span>
+<span class="keyword">DROP TABLE IF EXISTS</span> table_name;</code></pre>
+                    </div>
+                </div>
+
+                <!-- ALTER TABLE -->
+                <div class="card" data-category="ddl">
+                    <div class="card-header">
+                        <h3>ALTER TABLE</h3>
+                        <span class="tag ddl">DDL</span>
+                    </div>
+                    <p class="description">Modify table structure</p>
+                    <div class="code-block">
+                        <pre><code><span class="comment">-- Add column</span>
+<span class="keyword">ALTER TABLE</span> users
+<span class="keyword">ADD</span> phone <span class="type">VARCHAR</span>(20);
+
+<span class="comment">-- Drop column</span>
+<span class="keyword">ALTER TABLE</span> users
+<span class="keyword">DROP COLUMN</span> phone;
+
+<span class="comment">-- Modify column</span>
+<span class="keyword">ALTER TABLE</span> users
+<span class="keyword">MODIFY</span> name <span class="type">VARCHAR</span>(200);</code></pre>
+                    </div>
+                </div>
+
+                <!-- TRUNCATE -->
+                <div class="card" data-category="ddl">
+                    <div class="card-header">
+                        <h3>TRUNCATE</h3>
+                        <span class="tag danger">Danger</span>
+                    </div>
+                    <p class="description">Delete all rows, keep structure</p>
+                    <div class="code-block">
+                        <pre><code><span class="keyword">TRUNCATE TABLE</span> table_name;</code></pre>
+                    </div>
+                    <div class="note">
+                        <strong>vs DELETE:</strong> Faster, resets auto-increment, cannot be rolled back
+                    </div>
+                </div>
+
+                <!-- CREATE INDEX -->
+                <div class="card" data-category="ddl">
+                    <div class="card-header">
+                        <h3>CREATE INDEX</h3>
+                        <span class="tag ddl">DDL</span>
+                    </div>
+                    <p class="description">Create index for faster searches</p>
+                    <div class="code-block">
+                        <pre><code><span class="keyword">CREATE INDEX</span> idx_name
+<span class="keyword">ON</span> table_name (column);
+
+<span class="comment">-- Unique index</span>
+<span class="keyword">CREATE UNIQUE INDEX</span> idx_email
+<span class="keyword">ON</span> users (email);</code></pre>
+                    </div>
+                </div>
+
+                <!-- DROP INDEX -->
+                <div class="card" data-category="ddl">
+                    <div class="card-header">
+                        <h3>DROP INDEX</h3>
+                        <span class="tag ddl">DDL</span>
+                    </div>
+                    <p class="description">Remove an index</p>
+                    <div class="code-block">
+                        <pre><code><span class="comment">-- MySQL</span>
+<span class="keyword">DROP INDEX</span> idx_name <span class="keyword">ON</span> table;
+
+<span class="comment">-- PostgreSQL / SQL Server</span>
+<span class="keyword">DROP INDEX</span> idx_name;</code></pre>
+                    </div>
+                </div>
+
+                <!-- CREATE VIEW -->
+                <div class="card" data-category="ddl">
+                    <div class="card-header">
+                        <h3>CREATE VIEW</h3>
+                        <span class="tag ddl">DDL</span>
+                    </div>
+                    <p class="description">Create a virtual table from query</p>
+                    <div class="code-block">
+                        <pre><code><span class="keyword">CREATE VIEW</span> active_users <span class="keyword">AS</span>
+<span class="keyword">SELECT</span> id, name, email
+<span class="keyword">FROM</span> users
+<span class="keyword">WHERE</span> status = <span class="string">'active'</span>;</code></pre>
+                    </div>
+                </div>
+
+                <!-- GRANT -->
+                <div class="card" data-category="dcl">
+                    <div class="card-header">
+                        <h3>GRANT</h3>
+                        <span class="tag dcl">DCL</span>
+                    </div>
+                    <p class="description">Give privileges to users</p>
+                    <div class="code-block">
+                        <pre><code><span class="keyword">GRANT SELECT, INSERT</span>
+<span class="keyword">ON</span> database.table
+<span class="keyword">TO</span> <span class="string">'username'</span>@<span class="string">'host'</span>;</code></pre>
+                    </div>
+                </div>
+
+                <!-- REVOKE -->
+                <div class="card" data-category="dcl">
+                    <div class="card-header">
+                        <h3>REVOKE</h3>
+                        <span class="tag dcl">DCL</span>
+                    </div>
+                    <p class="description">Remove privileges from users</p>
+                    <div class="code-block">
+                        <pre><code><span class="keyword">REVOKE INSERT</span>
+<span class="keyword">ON</span> database.table
+<span class="keyword">FROM</span> <span class="string">'username'</span>@<span class="string">'host'</span>;</code></pre>
+                    </div>
+                </div>
+
+                <!-- COMMIT & ROLLBACK -->
+                <div class="card" data-category="tcl">
+                    <div class="card-header">
+                        <h3>COMMIT / ROLLBACK</h3>
+                        <span class="tag tcl">TCL</span>
+                    </div>
+                    <p class="description">Transaction control</p>
+                    <div class="code-block">
+                        <pre><code><span class="keyword">START TRANSACTION</span>;
+
+<span class="keyword">UPDATE</span> accounts <span class="keyword">SET</span> balance = balance - 100
+<span class="keyword">WHERE</span> id = 1;
+
+<span class="comment">-- Save changes</span>
+<span class="keyword">COMMIT</span>;
+
+<span class="comment">-- or Undo changes</span>
+<span class="keyword">ROLLBACK</span>;</code></pre>
+                    </div>
+                </div>
+
+                <!-- UNION -->
+                <div class="card" data-category="query">
+                    <div class="card-header">
+                        <h3>UNION</h3>
+                        <span class="tag query">Query</span>
+                    </div>
+                    <p class="description">Combine result sets (removes duplicates)</p>
+                    <div class="code-block">
+                        <pre><code><span class="keyword">SELECT</span> name <span class="keyword">FROM</span> customers
+<span class="keyword">UNION</span>
+<span class="keyword">SELECT</span> name <span class="keyword">FROM</span> suppliers;
+
+<span class="comment">-- Keep duplicates</span>
+<span class="keyword">UNION ALL</span></code></pre>
+                    </div>
+                </div>
+
+                <!-- CASE -->
+                <div class="card" data-category="query">
+                    <div class="card-header">
+                        <h3>CASE</h3>
+                        <span class="tag query">Query</span>
+                    </div>
+                    <p class="description">Conditional logic in queries</p>
+                    <div class="code-block">
+                        <pre><code><span class="keyword">SELECT</span> name,
+  <span class="keyword">CASE</span>
+    <span class="keyword">WHEN</span> age < 18 <span class="keyword">THEN</span> <span class="string">'Minor'</span>
+    <span class="keyword">WHEN</span> age < 65 <span class="keyword">THEN</span> <span class="string">'Adult'</span>
+    <span class="keyword">ELSE</span> <span class="string">'Senior'</span>
+  <span class="keyword">END AS</span> age_group
+<span class="keyword">FROM</span> users;</code></pre>
+                    </div>
+                </div>
+
+                <!-- COALESCE -->
+                <div class="card" data-category="query">
+                    <div class="card-header">
+                        <h3>COALESCE</h3>
+                        <span class="tag query">Query</span>
+                    </div>
+                    <p class="description">Return first non-null value</p>
+                    <div class="code-block">
+                        <pre><code><span class="keyword">SELECT</span> <span class="function">COALESCE</span>(phone, email, <span class="string">'N/A'</span>)
+<span class="keyword">AS</span> contact
+<span class="keyword">FROM</span> users;</code></pre>
+                    </div>
+                </div>
+
+                <!-- NULLIF -->
+                <div class="card" data-category="query">
+                    <div class="card-header">
+                        <h3>NULLIF</h3>
+                        <span class="tag query">Query</span>
+                    </div>
+                    <p class="description">Return NULL if values are equal</p>
+                    <div class="code-block">
+                        <pre><code><span class="keyword">SELECT</span> <span class="function">NULLIF</span>(value1, value2);
+<span class="comment">-- Returns NULL if value1 = value2
+-- Otherwise returns value1</span></code></pre>
+                    </div>
+                </div>
+
+                <!-- EXISTS -->
+                <div class="card" data-category="query">
+                    <div class="card-header">
+                        <h3>EXISTS</h3>
+                        <span class="tag query">Query</span>
+                    </div>
+                    <p class="description">Check if subquery returns any rows</p>
+                    <div class="code-block">
+                        <pre><code><span class="keyword">SELECT</span> * <span class="keyword">FROM</span> users u
+<span class="keyword">WHERE EXISTS</span> (
+  <span class="keyword">SELECT</span> 1 <span class="keyword">FROM</span> orders o
+  <span class="keyword">WHERE</span> o.user_id = u.id
+);</code></pre>
+                    </div>
+                </div>
+
+                <!-- IN -->
+                <div class="card" data-category="filter">
+                    <div class="card-header">
+                        <h3>IN / NOT IN</h3>
+                        <span class="tag filter">Filter</span>
+                    </div>
+                    <p class="description">Match against list of values</p>
+                    <div class="code-block">
+                        <pre><code><span class="keyword">SELECT</span> * <span class="keyword">FROM</span> products
+<span class="keyword">WHERE</span> category <span class="keyword">IN</span> (<span class="string">'Electronics'</span>, <span class="string">'Books'</span>);
+
+<span class="comment">-- With subquery</span>
+<span class="keyword">WHERE</span> id <span class="keyword">IN</span> (<span class="keyword">SELECT</span> product_id <span class="keyword">FROM</span> orders);</code></pre>
+                    </div>
+                </div>
+
+                <!-- BETWEEN -->
+                <div class="card" data-category="filter">
+                    <div class="card-header">
+                        <h3>BETWEEN</h3>
+                        <span class="tag filter">Filter</span>
+                    </div>
+                    <p class="description">Filter within a range (inclusive)</p>
+                    <div class="code-block">
+                        <pre><code><span class="keyword">SELECT</span> * <span class="keyword">FROM</span> products
+<span class="keyword">WHERE</span> price <span class="keyword">BETWEEN</span> 10 <span class="keyword">AND</span> 50;
+
+<span class="keyword">WHERE</span> date <span class="keyword">BETWEEN</span> <span class="string">'2024-01-01'</span>
+            <span class="keyword">AND</span> <span class="string">'2024-12-31'</span>;</code></pre>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Subqueries Section -->
+        <section id="subqueries" class="section">
+            <div class="section-header">
+                <h2>🔍 Subqueries</h2>
+                <span class="badge">Nested Queries</span>
+            </div>
+
+            <div class="cards-grid">
+
+                <!-- Scalar Subquery -->
+                <div class="card" data-category="subquery">
+                    <div class="card-header">
+                        <h3>Scalar Subquery</h3>
+                        <span class="tag query">Subquery</span>
+                    </div>
+                    <p class="description">Returns a single value</p>
+                    <div class="code-block">
+                        <pre><code><span class="keyword">SELECT</span> name, salary,
+  (<span class="keyword">SELECT</span> <span class="function">AVG</span>(salary) <span class="keyword">FROM</span> employees)
+  <span class="keyword">AS</span> avg_salary
+<span class="keyword">FROM</span> employees;</code></pre>
+                    </div>
+                </div>
+
+                <!-- Column Subquery -->
+                <div class="card" data-category="subquery">
+                    <div class="card-header">
+                        <h3>Column Subquery</h3>
+                        <span class="tag query">Subquery</span>
+                    </div>
+                    <p class="description">Returns a single column of values</p>
+                    <div class="code-block">
+                        <pre><code><span class="keyword">SELECT</span> * <span class="keyword">FROM</span> products
+<span class="keyword">WHERE</span> category_id <span class="keyword">IN</span> (
+  <span class="keyword">SELECT</span> id <span class="keyword">FROM</span> categories
+  <span class="keyword">WHERE</span> active = <span class="keyword">TRUE</span>
+);</code></pre>
+                    </div>
+                </div>
+
+                <!-- Row Subquery -->
+                <div class="card" data-category="subquery">
+                    <div class="card-header">
+                        <h3>Row Subquery</h3>
+                        <span class="tag query">Subquery</span>
+                    </div>
+                    <p class="description">Returns a single row with multiple columns</p>
+                    <div class="code-block">
+                        <pre><code><span class="keyword">SELECT</span> * <span class="keyword">FROM</span> employees
+<span class="keyword">WHERE</span> (dept_id, salary) = (
+  <span class="keyword">SELECT</span> dept_id, <span class="function">MAX</span>(salary)
+  <span class="keyword">FROM</span> employees
+  <span class="keyword">GROUP BY</span> dept_id
+  <span class="keyword">LIMIT</span> 1
+);</code></pre>
+                    </div>
+                </div>
+
+                <!-- Table Subquery -->
+                <div class="card" data-category="subquery">
+                    <div class="card-header">
+                        <h3>Table Subquery (Derived Table)</h3>
+                        <span class="tag query">Subquery</span>
+                    </div>
+                    <p class="description">Returns a result set used as a table</p>
+                    <div class="code-block">
+                        <pre><code><span class="keyword">SELECT</span> dept, avg_sal
+<span class="keyword">FROM</span> (
+  <span class="keyword">SELECT</span> department <span class="keyword">AS</span> dept,
+         <span class="function">AVG</span>(salary) <span class="keyword">AS</span> avg_sal
+  <span class="keyword">FROM</span> employees
+  <span class="keyword">GROUP BY</span> department
+) <span class="keyword">AS</span> dept_stats
+<span class="keyword">WHERE</span> avg_sal > 50000;</code></pre>
+                    </div>
+                </div>
+
+                <!-- Correlated Subquery -->
+                <div class="card" data-category="subquery">
+                    <div class="card-header">
+                        <h3>Correlated Subquery</h3>
+                        <span class="tag query">Advanced</span>
+                    </div>
+                    <p class="description">References outer query columns</p>
+                    <div class="code-block">
+                        <pre><code><span class="keyword">SELECT</span> e.name, e.salary
+<span class="keyword">FROM</span> employees e
+<span class="keyword">WHERE</span> salary > (
+  <span class="keyword">SELECT</span> <span class="function">AVG</span>(salary)
+  <span class="keyword">FROM</span> employees
+  <span class="keyword">WHERE</span> dept_id = e.dept_id
+);</code></pre>
+                    </div>
+                    <div class="note">
+                        <strong>Note:</strong> Runs once for each row in outer query
+                    </div>
+                </div>
+
+                <!-- ANY / ALL -->
+                <div class="card" data-category="subquery">
+                    <div class="card-header">
+                        <h3>ANY / ALL</h3>
+                        <span class="tag filter">Compare</span>
+                    </div>
+                    <p class="description">Compare with subquery results</p>
+                    <div class="code-block">
+                        <pre><code><span class="comment">-- Greater than ANY (at least one)</span>
+<span class="keyword">SELECT</span> * <span class="keyword">FROM</span> products
+<span class="keyword">WHERE</span> price > <span class="keyword">ANY</span> (
+  <span class="keyword">SELECT</span> price <span class="keyword">FROM</span> products
+  <span class="keyword">WHERE</span> category = <span class="string">'Books'</span>
+);
+
+<span class="comment">-- Greater than ALL (every one)</span>
+<span class="keyword">WHERE</span> price > <span class="keyword">ALL</span> (...)</code></pre>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Tips & Best Practices Section -->
+        <section id="tips" class="section tips-section">
+            <div class="section-header">
+                <h2>💡 Tips & Best Practices</h2>
+                <span class="badge secondary">Pro Tips</span>
+            </div>
+
+            <div class="tips-grid">
+                <div class="tip-card performance">
+                    <div class="tip-icon">⚡</div>
+                    <h4>Performance Tips</h4>
+                    <ul>
+                        <li>Use <code>EXPLAIN</code> to analyze query performance</li>
+                        <li>Create indexes on frequently queried columns</li>
+                        <li>Avoid <code>SELECT *</code> - specify needed columns</li>
+                        <li>Use <code>LIMIT</code> for large result sets</li>
+                        <li>Prefer <code>EXISTS</code> over <code>IN</code> for subqueries</li>
+                    </ul>
+                </div>
+
+                <div class="tip-card security">
+                    <div class="tip-icon">🔐</div>
+                    <h4>Security Best Practices</h4>
+                    <ul>
+                        <li>Always use parameterized queries</li>
+                        <li>Never trust user input directly</li>
+                        <li>Use least privilege principle for DB users</li>
+                        <li>Encrypt sensitive data at rest</li>
+                        <li>Regularly backup your databases</li>
+                    </ul>
+                </div>
+
+                <div class="tip-card style">
+                    <div class="tip-icon">📝</div>
+                    <h4>Code Style Guidelines</h4>
+                    <ul>
+                        <li>Use UPPERCASE for SQL keywords</li>
+                        <li>Use lowercase for table/column names</li>
+                        <li>Use underscores for multi-word names</li>
+                        <li>Indent subqueries and clauses</li>
+                        <li>Add comments for complex logic</li>
+                    </ul>
+                </div>
+
+                <div class="tip-card pitfalls">
+                    <div class="tip-icon">⚠️</div>
+                    <h4>Common Pitfalls</h4>
+                    <ul>
+                        <li><code>NULL = NULL</code> is NOT true (use <code>IS NULL</code>)</li>
+                        <li><code>DELETE</code> without <code>WHERE</code> deletes all rows!</li>
+                        <li><code>TRUNCATE</code> cannot be rolled back</li>
+                        <li>String comparison is case-sensitive (usually)</li>
+                        <li><code>GROUP BY</code> requires all non-aggregated columns</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Quick Reference Cards -->
+            <div class="quick-ref-section">
+                <h3>🎯 Quick Reference</h3>
+                <div class="quick-ref-grid">
+                    <div class="quick-ref-card">
+                        <h5>Query Order of Execution</h5>
+                        <ol>
+                            <li><span>FROM</span> - Select tables</li>
+                            <li><span>WHERE</span> - Filter rows</li>
+                            <li><span>GROUP BY</span> - Group rows</li>
+                            <li><span>HAVING</span> - Filter groups</li>
+                            <li><span>SELECT</span> - Select columns</li>
+                            <li><span>ORDER BY</span> - Sort results</li>
+                            <li><span>LIMIT</span> - Limit output</li>
+                        </ol>
+                    </div>
+                    <div class="quick-ref-card">
+                        <h5>Common Operators</h5>
+                        <div class="operator-grid">
+                            <div><code>=</code> Equal</div>
+                            <div><code><></code> Not equal</div>
+                            <div><code>></code> Greater than</div>
+                            <div><code><</code> Less than</div>
+                            <div><code>>=</code> Greater or equal</div>
+                            <div><code><=</code> Less or equal</div>
+                            <div><code>LIKE</code> Pattern match</div>
+                            <div><code>IN</code> Match list</div>
+                            <div><code>BETWEEN</code> Range</div>
+                            <div><code>IS NULL</code> Null check</div>
+                        </div>
+                    </div>
+                    <div class="quick-ref-card">
+                        <h5>Useful Commands</h5>
+                        <div class="cmd-list">
+                            <div class="cmd-item">
+                                <code>EXPLAIN SELECT...</code>
+                                <span>Analyze query plan</span>
+                            </div>
+                            <div class="cmd-item">
+                                <code>SHOW PROCESSLIST;</code>
+                                <span>View running queries</span>
+                            </div>
+                            <div class="cmd-item">
+                                <code>SHOW CREATE TABLE x;</code>
+                                <span>View table DDL</span>
+                            </div>
+                            <div class="cmd-item">
+                                <code>SHOW INDEXES FROM x;</code>
+                                <span>View table indexes</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Constraints Section -->
+        <section id="constraints" class="section">
+            <div class="section-header">
+                <h2>🔒 Constraints</h2>
+                <span class="badge">Data Integrity</span>
+            </div>
+
+            <div class="constraints-grid">
+                <div class="constraint-card">
+                    <div class="constraint-icon">🔑</div>
+                    <h4>PRIMARY KEY</h4>
+                    <p>Unique identifier for each row</p>
+                    <code>id INT PRIMARY KEY</code>
+                </div>
+                <div class="constraint-card">
+                    <div class="constraint-icon">🔗</div>
+                    <h4>FOREIGN KEY</h4>
+                    <p>Links to another table's primary key</p>
+                    <code>FOREIGN KEY (user_id) REFERENCES users(id)</code>
+                </div>
+                <div class="constraint-card">
+                    <div class="constraint-icon">⭐</div>
+                    <h4>UNIQUE</h4>
+                    <p>All values must be different</p>
+                    <code>email VARCHAR(255) UNIQUE</code>
+                </div>
+                <div class="constraint-card">
+                    <div class="constraint-icon">❌</div>
+                    <h4>NOT NULL</h4>
+                    <p>Column cannot have NULL values</p>
+                    <code>name VARCHAR(100) NOT NULL</code>
+                </div>
+                <div class="constraint-card">
+                    <div class="constraint-icon">✓</div>
+                    <h4>CHECK</h4>
+                    <p>Values must satisfy condition</p>
+                    <code>CHECK (age >= 18)</code>
+                </div>
+                <div class="constraint-card">
+                    <div class="constraint-icon">📝</div>
+                    <h4>DEFAULT</h4>
+                    <p>Default value if none provided</p>
+                    <code>status VARCHAR DEFAULT 'active'</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- Data Types Quick Reference -->
+        <section class="section datatypes-section">
+            <div class="section-header">
+                <h2>📋 Common Data Types</h2>
+                <span class="badge">Quick Reference</span>
+            </div>
+
+            <div class="datatypes-grid">
+                <div class="datatype-group">
+                    <h4>Numeric</h4>
+                    <ul>
+                        <li><code>INT</code> - Integer</li>
+                        <li><code>BIGINT</code> - Large integer</li>
+                        <li><code>DECIMAL(p,s)</code> - Exact decimal</li>
+                        <li><code>FLOAT</code> - Floating point</li>
+                        <li><code>BOOLEAN</code> - True/False</li>
+                    </ul>
+                </div>
+                <div class="datatype-group">
+                    <h4>String</h4>
+                    <ul>
+                        <li><code>CHAR(n)</code> - Fixed length</li>
+                        <li><code>VARCHAR(n)</code> - Variable length</li>
+                        <li><code>TEXT</code> - Large text</li>
+                        <li><code>BLOB</code> - Binary data</li>
+                    </ul>
+                </div>
+                <div class="datatype-group">
+                    <h4>Date/Time</h4>
+                    <ul>
+                        <li><code>DATE</code> - YYYY-MM-DD</li>
+                        <li><code>TIME</code> - HH:MM:SS</li>
+                        <li><code>DATETIME</code> - Date + Time</li>
+                        <li><code>TIMESTAMP</code> - Unix timestamp</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p>Made with ⚡ by Antigravity AI</p>
+            <p class="footer-note">SQL Cheatsheet - Your Complete Reference Guide</p>
+        </div>
+    </footer>
+
+    <script>
+        // Interactive Navigation
+        document.querySelectorAll('.nav-btn').forEach(btn => {
+            btn.addEventListener('click', function (e) {
+                document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Card hover effect - Copy to clipboard
+        document.querySelectorAll('.code-block').forEach(block => {
+            block.addEventListener('click', function () {
+                const code = this.querySelector('code').innerText;
+                navigator.clipboard.writeText(code).then(() => {
+                    const originalBg = this.style.background;
+                    this.style.background = 'rgba(0, 255, 136, 0.2)';
+                    setTimeout(() => {
+                        this.style.background = originalBg;
+                    }, 300);
+                });
+            });
+            block.title = 'Click to copy';
+            block.style.cursor = 'pointer';
+        });
+
+        // Intersection Observer for animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.card, .function-category, .constraint-card').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+
+</html>
