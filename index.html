@@ -4,15 +4,76 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SQL Cheatsheet - Complete Reference Guide</title>
+    <title>SQL & PostgreSQL Cheatsheet - Complete Reference Guide</title>
     <link rel="stylesheet" href="styles.css">
     <link
         href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
         rel="stylesheet">
+    <style>
+        .code-block {
+            position: relative;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            padding: 6px 12px;
+            background: linear-gradient(135deg, #336791, #00d4ff);
+            border: none;
+            border-radius: 6px;
+            color: #fff;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .code-block:hover .copy-btn {
+            opacity: 1;
+        }
+
+        .copy-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.4);
+        }
+
+        .copy-btn.copied {
+            background: linear-gradient(135deg, #00ff88, #00d4ff);
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: linear-gradient(135deg, #00ff88, #00d4ff);
+            color: #000;
+            padding: 12px 24px;
+            border-radius: 100px;
+            font-weight: 600;
+            z-index: 1000;
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        .tag.pgsql {
+            background: rgba(51, 103, 145, 0.3);
+            color: #00d4ff;
+        }
+    </style>
 </head>
 
 <body>
     <div class="background-grid"></div>
+    <div class="toast" id="toast">✓ Copied to clipboard!</div>
 
     <!-- Header -->
     <header class="header">
@@ -21,16 +82,20 @@
                 <span class="logo-icon">⚡</span>
                 <h1>SQL<span class="highlight">Cheatsheet</span></h1>
             </div>
-            <p class="tagline">Your Complete SQL Reference Guide</p>
+            <p class="tagline">Complete SQL & PostgreSQL Reference Guide</p>
         </div>
         <nav class="quick-nav">
             <a href="#basics" class="nav-btn">Basics</a>
-            <a href="#major" class="nav-btn active">Major Commands</a>
+            <a href="#major" class="nav-btn active">Major</a>
             <a href="#joins" class="nav-btn">Joins</a>
             <a href="#functions" class="nav-btn">Functions</a>
-            <a href="#minor" class="nav-btn">Minor Commands</a>
-            <a href="#subqueries" class="nav-btn">Subqueries</a>
-            <a href="#constraints" class="nav-btn">Constraints</a>
+            <a href="#psql" class="nav-btn" style="color:#00d4ff">🐘 psql</a>
+            <a href="#json" class="nav-btn" style="color:#00d4ff">JSON</a>
+            <a href="#arrays" class="nav-btn" style="color:#00d4ff">Arrays</a>
+            <a href="#window" class="nav-btn" style="color:#00d4ff">Window</a>
+            <a href="#cte" class="nav-btn" style="color:#00d4ff">CTEs</a>
+            <a href="#minor" class="nav-btn">DDL</a>
+            <a href="#practical" class="nav-btn" style="color:#ffd93d">🎯 Practical</a>
             <a href="#tips" class="nav-btn">Tips</a>
         </nav>
     </header>
@@ -767,6 +832,407 @@
             </div>
         </section>
 
+        <!-- psql Commands Section -->
+        <section id="psql" class="section">
+            <div class="section-header">
+                <h2>🐘 psql Meta-Commands</h2>
+                <span class="badge" style="background: linear-gradient(135deg, #336791, #00d4ff);">PostgreSQL</span>
+            </div>
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>\c / \connect</h3><span class="tag pgsql">psql</span>
+                    </div>
+                    <p class="description">Connect to a database</p>
+                    <div class="code-block"><button class="copy-btn">Copy</button>
+                        <pre><code>\c database_name
+\c database_name username
+\connect database_name</code></pre>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h3>\l / \dt / \d</h3><span class="tag pgsql">psql</span>
+                    </div>
+                    <p class="description">List databases, tables, describe</p>
+                    <div class="code-block"><button class="copy-btn">Copy</button>
+                        <pre><code>\l        -- list databases
+\dt       -- list tables
+\dt+      -- with sizes
+\d table  -- describe table
+\d+ table -- detailed info</code></pre>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h3>\dn / \di / \dv / \du</h3><span class="tag pgsql">psql</span>
+                    </div>
+                    <p class="description">List schemas, indexes, views, users</p>
+                    <div class="code-block"><button class="copy-btn">Copy</button>
+                        <pre><code>\dn   -- list schemas
+\di   -- list indexes
+\dv   -- list views
+\du   -- list users/roles
+\df   -- list functions</code></pre>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h3>\copy</h3><span class="tag pgsql">Import/Export</span>
+                    </div>
+                    <p class="description">Copy data to/from file</p>
+                    <div class="code-block"><button class="copy-btn">Copy</button>
+                        <pre><code>-- Export to CSV
+\copy users TO 'users.csv' CSV HEADER
+
+-- Import from CSV
+\copy users FROM 'users.csv' CSV HEADER</code></pre>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h3>\timing / \x</h3><span class="tag pgsql">Debug</span>
+                    </div>
+                    <p class="description">Timing and display options</p>
+                    <div class="code-block"><button class="copy-btn">Copy</button>
+                        <pre><code>\timing on  -- show execution time
+\x          -- toggle expanded display
+\x auto     -- auto-detect</code></pre>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h3>RETURNING</h3><span class="tag pgsql">Query</span>
+                    </div>
+                    <p class="description">Return data from modified rows</p>
+                    <div class="code-block"><button class="copy-btn">Copy</button>
+                        <pre><code>INSERT INTO users (name, email)
+VALUES ('John', 'john@email.com')
+RETURNING id, created_at;
+
+UPDATE users SET active = true RETURNING *;</code></pre>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h3>ON CONFLICT (UPSERT)</h3><span class="tag pgsql">Modify</span>
+                    </div>
+                    <p class="description">Insert or update on conflict</p>
+                    <div class="code-block"><button class="copy-btn">Copy</button>
+                        <pre><code>INSERT INTO users (id, name, email)
+VALUES (1, 'John', 'john@mail.com')
+ON CONFLICT (id) DO UPDATE SET
+  name = EXCLUDED.name,
+  email = EXCLUDED.email;</code></pre>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h3>ILIKE</h3><span class="tag pgsql">Filter</span>
+                    </div>
+                    <p class="description">Case-insensitive LIKE</p>
+                    <div class="code-block"><button class="copy-btn">Copy</button>
+                        <pre><code>SELECT * FROM users
+WHERE name ILIKE '%john%';
+-- Matches: John, JOHN, john</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- JSON/JSONB Section -->
+        <section id="json" class="section">
+            <div class="section-header">
+                <h2>📋 JSON & JSONB Operations</h2>
+                <span class="badge" style="background: linear-gradient(135deg, #336791, #00d4ff);">PostgreSQL</span>
+            </div>
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>-> and ->></h3><span class="tag pgsql">Access</span>
+                    </div>
+                    <p class="description">Access JSON object fields</p>
+                    <div class="code-block"><button class="copy-btn">Copy</button>
+                        <pre><code>-- Get JSON object (returns JSON)
+SELECT data->'user' FROM events;
+
+-- Get as text (returns text)
+SELECT data->>'name' FROM events;
+
+-- Nested access
+SELECT data->'user'->>'email';</code></pre>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h3>@> Contains</h3><span class="tag pgsql">Filter</span>
+                    </div>
+                    <p class="description">Check if JSONB contains value</p>
+                    <div class="code-block"><button class="copy-btn">Copy</button>
+                        <pre><code>SELECT * FROM products
+WHERE metadata @> '{"active": true}';
+
+-- Check array contains
+WHERE tags @> '["electronics"]';</code></pre>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h3>? Key Exists</h3><span class="tag pgsql">Filter</span>
+                    </div>
+                    <p class="description">Check if key exists in JSONB</p>
+                    <div class="code-block"><button class="copy-btn">Copy</button>
+                        <pre><code>-- Single key exists
+WHERE metadata ? 'premium';
+
+-- Any key exists
+WHERE metadata ?| array['a', 'b'];
+
+-- All keys exist
+WHERE metadata ?& array['a', 'b'];</code></pre>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h3>JSONB Functions</h3><span class="tag pgsql">Functions</span>
+                    </div>
+                    <p class="description">Common JSONB manipulation</p>
+                    <div class="code-block"><button class="copy-btn">Copy</button>
+                        <pre><code>-- Build object
+jsonb_build_object('name', 'John', 'age', 30)
+
+-- Merge objects
+data || '{"new_key": "value"}'::jsonb
+
+-- Remove key
+data - 'key_to_remove'
+
+-- Set nested value
+jsonb_set(data, '{user,name}', '"New"')</code></pre>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h3>JSONB Aggregation</h3><span class="tag pgsql">Aggregate</span>
+                    </div>
+                    <p class="description">Aggregate data into JSON</p>
+                    <div class="code-block"><button class="copy-btn">Copy</button>
+                        <pre><code>-- Aggregate to array
+SELECT jsonb_agg(name) FROM users;
+
+-- Aggregate to object
+SELECT jsonb_object_agg(id, name) FROM users;
+
+-- Row to JSON
+SELECT row_to_json(users.*) FROM users;</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Arrays Section -->
+        <section id="arrays" class="section">
+            <div class="section-header">
+                <h2>📚 Array Operations</h2>
+                <span class="badge" style="background: linear-gradient(135deg, #336791, #00d4ff);">PostgreSQL</span>
+            </div>
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>ARRAY[]</h3><span class="tag pgsql">Create</span>
+                    </div>
+                    <p class="description">Create arrays</p>
+                    <div class="code-block"><button class="copy-btn">Copy</button>
+                        <pre><code>SELECT ARRAY[1, 2, 3];
+SELECT ARRAY['a', 'b', 'c'];
+
+-- In table definition
+CREATE TABLE posts (
+  id SERIAL,
+  tags TEXT[]
+);</code></pre>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Array Access</h3><span class="tag pgsql">Query</span>
+                    </div>
+                    <p class="description">Access elements (1-indexed!)</p>
+                    <div class="code-block"><button class="copy-btn">Copy</button>
+                        <pre><code>SELECT tags[1] FROM posts;  -- first element
+SELECT tags[1:3] FROM posts; -- slice
+SELECT array_length(tags, 1);
+SELECT cardinality(tags);</code></pre>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h3>@> / ANY / ALL</h3><span class="tag pgsql">Filter</span>
+                    </div>
+                    <p class="description">Array containment & comparison</p>
+                    <div class="code-block"><button class="copy-btn">Copy</button>
+                        <pre><code>-- Contains all elements
+WHERE tags @> ARRAY['sql'];
+
+-- Match any element
+WHERE 'sql' = ANY(tags);
+
+-- Overlap (any common)
+WHERE tags && ARRAY['sql','db'];</code></pre>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Array Functions</h3><span class="tag pgsql">Functions</span>
+                    </div>
+                    <p class="description">Manipulate arrays</p>
+                    <div class="code-block"><button class="copy-btn">Copy</button>
+                        <pre><code>array_append(tags, 'new')
+array_prepend('first', tags)
+array_remove(tags, 'old')
+array_cat(arr1, arr2)  -- or: arr1 || arr2
+unnest(ARRAY[1,2,3])   -- expand to rows
+array_agg(name)        -- rows to array</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Window Functions Section -->
+        <section id="window" class="section">
+            <div class="section-header">
+                <h2>🪟 Window Functions</h2>
+                <span class="badge" style="background: linear-gradient(135deg, #336791, #00d4ff);">PostgreSQL</span>
+            </div>
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>ROW_NUMBER / RANK</h3><span class="tag pgsql">Window</span>
+                    </div>
+                    <p class="description">Row numbering and ranking</p>
+                    <div class="code-block"><button class="copy-btn">Copy</button>
+                        <pre><code>SELECT name,
+  ROW_NUMBER() OVER (ORDER BY created_at) AS row_num,
+  RANK() OVER (ORDER BY score DESC) AS rank,
+  DENSE_RANK() OVER (ORDER BY score DESC) AS dense_rank
+FROM users;</code></pre>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h3>PARTITION BY</h3><span class="tag pgsql">Window</span>
+                    </div>
+                    <p class="description">Window within groups</p>
+                    <div class="code-block"><button class="copy-btn">Copy</button>
+                        <pre><code>SELECT department, name, salary,
+  RANK() OVER (
+    PARTITION BY department
+    ORDER BY salary DESC
+  ) AS dept_rank
+FROM employees;</code></pre>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h3>LAG / LEAD</h3><span class="tag pgsql">Window</span>
+                    </div>
+                    <p class="description">Access previous/next row</p>
+                    <div class="code-block"><button class="copy-btn">Copy</button>
+                        <pre><code>SELECT date, revenue,
+  LAG(revenue) OVER (ORDER BY date) AS prev,
+  LEAD(revenue) OVER (ORDER BY date) AS next,
+  revenue - LAG(revenue) OVER (ORDER BY date) AS diff
+FROM sales;</code></pre>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Running Total</h3><span class="tag pgsql">Aggregate</span>
+                    </div>
+                    <p class="description">Cumulative sum with window</p>
+                    <div class="code-block"><button class="copy-btn">Copy</button>
+                        <pre><code>SELECT date, amount,
+  SUM(amount) OVER (ORDER BY date) AS running_total,
+  AVG(amount) OVER (
+    ORDER BY date
+    ROWS BETWEEN 6 PRECEDING AND CURRENT ROW
+  ) AS moving_avg_7day
+FROM transactions;</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTEs Section -->
+        <section id="cte" class="section">
+            <div class="section-header">
+                <h2>🔄 Common Table Expressions (CTEs)</h2>
+                <span class="badge" style="background: linear-gradient(135deg, #336791, #00d4ff);">PostgreSQL</span>
+            </div>
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>WITH (Basic CTE)</h3><span class="tag pgsql">CTE</span>
+                    </div>
+                    <p class="description">Define reusable subquery</p>
+                    <div class="code-block"><button class="copy-btn">Copy</button>
+                        <pre><code>WITH active_users AS (
+  SELECT * FROM users WHERE active = true
+)
+SELECT * FROM active_users
+WHERE created_at > '2024-01-01';</code></pre>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Multiple CTEs</h3><span class="tag pgsql">CTE</span>
+                    </div>
+                    <p class="description">Chain multiple CTEs</p>
+                    <div class="code-block"><button class="copy-btn">Copy</button>
+                        <pre><code>WITH
+orders_2024 AS (
+  SELECT * FROM orders WHERE EXTRACT(YEAR FROM created_at) = 2024
+),
+order_totals AS (
+  SELECT user_id, SUM(amount) as total FROM orders_2024 GROUP BY user_id
+)
+SELECT u.name, t.total FROM users u JOIN order_totals t ON u.id = t.user_id;</code></pre>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h3>WITH RECURSIVE</h3><span class="tag pgsql">CTE</span>
+                    </div>
+                    <p class="description">Recursive queries for hierarchies</p>
+                    <div class="code-block"><button class="copy-btn">Copy</button>
+                        <pre><code>WITH RECURSIVE org_tree AS (
+  -- Base case
+  SELECT id, name, manager_id, 1 AS level
+  FROM employees WHERE manager_id IS NULL
+  UNION ALL
+  -- Recursive case
+  SELECT e.id, e.name, e.manager_id, t.level + 1
+  FROM employees e JOIN org_tree t ON e.manager_id = t.id
+)
+SELECT * FROM org_tree ORDER BY level;</code></pre>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-header">
+                        <h3>CTE with DML</h3><span class="tag pgsql">Modify</span>
+                    </div>
+                    <p class="description">Use CTE with INSERT/UPDATE/DELETE</p>
+                    <div class="code-block"><button class="copy-btn">Copy</button>
+                        <pre><code>WITH deleted AS (
+  DELETE FROM orders WHERE status = 'cancelled'
+  RETURNING *
+)
+INSERT INTO order_archive SELECT * FROM deleted;</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- DDL Section -->
         <section id="minor" class="section">
             <div class="section-header">
@@ -1317,6 +1783,281 @@
             </div>
         </section>
 
+        <!-- Practical Queries Section -->
+        <section id="practical" class="section">
+            <div class="section-header">
+                <h2>🎯 Practical Queries & Patterns</h2>
+                <span class="badge" style="background: linear-gradient(135deg, #ff6b35, #ffd93d);">Real-World</span>
+            </div>,
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Pagination</h3><span class="tag query">Pattern</span>
+                    </div>
+                    <p class="description">Paginate results efficiently</p>
+                    <div class="code-block"><button class="copy-btn">Copy</button>
+                        <pre><code>-- Page 3, 10 items per page
+SELECT * FROM products
+ORDER BY created_at DESC
+LIMIT 10 OFFSET 20;
+
+-- Better for large datasets (keyset pagination)
+SELECT * FROM products
+WHERE created_at < '2024-01-15 10:30:00'
+ORDER BY created_at DESC
+LIMIT 10;</code></pre>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Find Duplicates</h3><span class="tag query">Pattern</span>
+                    </div>
+                    <p class="description">Find duplicate records</p>
+                    <div class="code-block"><button class="copy-btn">Copy</button>
+                        <pre><code>SELECT email, COUNT(*) as count
+FROM users
+GROUP BY email
+HAVING COUNT(*) > 1;
+
+-- With full row details
+SELECT * FROM users u1
+WHERE EXISTS (
+  SELECT 1 FROM users u2
+  WHERE u1.email = u2.email AND u1.id < u2.id
+);</code></pre>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Delete Duplicates</h3><span class="tag danger">Delete</span>
+                    </div>
+                    <p class="description">Keep only one copy of duplicates</p>
+                    <div class="code-block"><button class="copy-btn">Copy</button>
+                        <pre><code>-- Keep the first (lowest id) of each duplicate
+DELETE FROM users
+WHERE id NOT IN (
+  SELECT MIN(id)
+  FROM users
+  GROUP BY email
+);
+
+-- PostgreSQL: Using CTE
+WITH dups AS (
+  SELECT id, ROW_NUMBER() OVER (PARTITION BY email ORDER BY id) as rn
+  FROM users
+)
+DELETE FROM users WHERE id IN (SELECT id FROM dups WHERE rn > 1);</code></pre>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Top N Per Group</h3><span class="tag query">Pattern</span>
+                    </div>
+                    <p class="description">Get top records within each group</p>
+                    <div class="code-block"><button class="copy-btn">Copy</button>
+                        <pre><code>-- Top 3 products per category
+WITH ranked AS (
+  SELECT *, ROW_NUMBER() OVER (
+    PARTITION BY category_id
+    ORDER BY sales DESC
+  ) as rn
+  FROM products
+)
+SELECT * FROM ranked WHERE rn <= 3;</code></pre>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Date Range Queries</h3><span class="tag filter">Filter</span>
+                    </div>
+                    <p class="description">Common date filtering patterns</p>
+                    <div class="code-block"><button class="copy-btn">Copy</button>
+                        <pre><code>-- Today's records
+WHERE DATE(created_at) = CURRENT_DATE;
+
+-- Last 7 days
+WHERE created_at >= CURRENT_DATE - INTERVAL '7 days';
+
+-- This month
+WHERE EXTRACT(MONTH FROM created_at) = EXTRACT(MONTH FROM CURRENT_DATE)
+  AND EXTRACT(YEAR FROM created_at) = EXTRACT(YEAR FROM CURRENT_DATE);
+
+-- Between dates (inclusive)
+WHERE created_at BETWEEN '2024-01-01' AND '2024-12-31 23:59:59';</code></pre>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Search Optimization</h3><span class="tag query">Pattern</span>
+                    </div>
+                    <p class="description">Efficient search patterns</p>
+                    <div class="code-block"><button class="copy-btn">Copy</button>
+                        <pre><code>-- Full-text search (PostgreSQL)
+SELECT * FROM articles
+WHERE to_tsvector('english', title || ' ' || body)
+      @@ to_tsquery('english', 'search & term');
+
+-- Case-insensitive search
+WHERE LOWER(name) LIKE LOWER('%search%');
+
+-- Use index-friendly prefix search
+WHERE name LIKE 'prefix%';  -- ✓ Uses index
+-- NOT: WHERE name LIKE '%suffix';  -- ✗ No index</code></pre>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Soft Delete Pattern</h3><span class="tag modify">Pattern</span>
+                    </div>
+                    <p class="description">Mark records as deleted instead of removing</p>
+                    <div class="code-block"><button class="copy-btn">Copy</button>
+                        <pre><code>-- Table with soft delete
+CREATE TABLE users (
+  id SERIAL PRIMARY KEY,
+  name VARCHAR(100),
+  deleted_at TIMESTAMP NULL
+);
+
+-- "Delete" a record
+UPDATE users SET deleted_at = NOW() WHERE id = 1;
+
+-- Query active records only
+SELECT * FROM users WHERE deleted_at IS NULL;
+
+-- Actually remove old deleted records
+DELETE FROM users 
+WHERE deleted_at < NOW() - INTERVAL '90 days';</code></pre>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Audit Columns</h3><span class="tag ddl">Pattern</span>
+                    </div>
+                    <p class="description">Track who changed what and when</p>
+                    <div class="code-block"><button class="copy-btn">Copy</button>
+                        <pre><code>CREATE TABLE orders (
+  id SERIAL PRIMARY KEY,
+  -- ... your columns ...
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  created_by VARCHAR(100),
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_by VARCHAR(100)
+);
+
+-- Auto-update updated_at (PostgreSQL trigger)
+CREATE OR REPLACE FUNCTION update_modified_column()
+RETURNS TRIGGER AS $$
+BEGIN NEW.updated_at = NOW(); RETURN NEW; END;
+$$ language 'plpgsql';
+
+CREATE TRIGGER update_orders_modtime
+BEFORE UPDATE ON orders
+FOR EACH ROW EXECUTE FUNCTION update_modified_column();</code></pre>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Bulk Operations</h3><span class="tag modify">Performance</span>
+                    </div>
+                    <p class="description">Efficient bulk insert/update</p>
+                    <div class="code-block"><button class="copy-btn">Copy</button>
+                        <pre><code>-- Bulk insert
+INSERT INTO products (name, price) VALUES
+  ('Product A', 10.99),
+  ('Product B', 20.99),
+  ('Product C', 30.99);
+
+-- Bulk update with CASE
+UPDATE products SET price = CASE id
+  WHEN 1 THEN 15.99
+  WHEN 2 THEN 25.99
+  WHEN 3 THEN 35.99
+END WHERE id IN (1, 2, 3);
+
+-- Update from another table
+UPDATE orders o
+SET status = 'shipped'
+FROM shipments s
+WHERE o.id = s.order_id AND s.shipped = true;</code></pre>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Conditional Aggregation</h3><span class="tag aggregate">Pattern</span>
+                    </div>
+                    <p class="description">Pivot-like aggregations in one query</p>
+                    <div class="code-block"><button class="copy-btn">Copy</button>
+                        <pre><code>SELECT 
+  user_id,
+  COUNT(*) as total_orders,
+  SUM(CASE WHEN status = 'completed' THEN 1 ELSE 0 END) as completed,
+  SUM(CASE WHEN status = 'pending' THEN 1 ELSE 0 END) as pending,
+  SUM(CASE WHEN status = 'cancelled' THEN 1 ELSE 0 END) as cancelled,
+  SUM(CASE WHEN status = 'completed' THEN amount ELSE 0 END) as revenue
+FROM orders
+GROUP BY user_id;</code></pre>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Data Validation</h3><span class="tag query">Pattern</span>
+                    </div>
+                    <p class="description">Find invalid or missing data</p>
+                    <div class="code-block"><button class="copy-btn">Copy</button>
+                        <pre><code>-- Find orphan records (missing FK)
+SELECT o.* FROM orders o
+LEFT JOIN users u ON o.user_id = u.id
+WHERE u.id IS NULL;
+
+-- Find invalid email format
+SELECT * FROM users
+WHERE email NOT LIKE '%_@_%._%';
+
+-- Find records with missing required data
+SELECT * FROM products
+WHERE name IS NULL 
+   OR price IS NULL 
+   OR price < 0;</code></pre>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Calculate Percentages</h3><span class="tag aggregate">Pattern</span>
+                    </div>
+                    <p class="description">Percentage calculations</p>
+                    <div class="code-block"><button class="copy-btn">Copy</button>
+                        <pre><code>-- Percentage of total
+SELECT 
+  category,
+  COUNT(*) as count,
+  ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (), 2) as percentage
+FROM products
+GROUP BY category;
+
+-- Month-over-month growth
+SELECT 
+  month,
+  revenue,
+  ROUND(100.0 * (revenue - LAG(revenue) OVER (ORDER BY month)) 
+    / LAG(revenue) OVER (ORDER BY month), 2) as growth_pct
+FROM monthly_sales;</code></pre>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
         <!-- Constraints Section -->
         <section id="constraints" class="section">
             <div class="section-header">
@@ -1414,6 +2155,26 @@
     </footer>
 
     <script>
+        // Copy button functionality
+        document.querySelectorAll('.copy-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const codeBlock = btn.closest('.code-block');
+                const code = codeBlock.querySelector('code').textContent;
+                navigator.clipboard.writeText(code).then(() => {
+                    btn.textContent = '✓ Copied!';
+                    btn.classList.add('copied');
+                    const toast = document.getElementById('toast');
+                    toast.classList.add('show');
+                    setTimeout(() => {
+                        btn.textContent = 'Copy';
+                        btn.classList.remove('copied');
+                        toast.classList.remove('show');
+                    }, 2000);
+                });
+            });
+        });
+
         // Interactive Navigation
         document.querySelectorAll('.nav-btn').forEach(btn => {
             btn.addEventListener('click', function (e) {
@@ -1433,20 +2194,20 @@
             });
         });
 
-        // Card hover effect - Copy to clipboard
+        // Code block click to copy (fallback for cards without copy button)
         document.querySelectorAll('.code-block').forEach(block => {
-            block.addEventListener('click', function () {
-                const code = this.querySelector('code').innerText;
-                navigator.clipboard.writeText(code).then(() => {
-                    const originalBg = this.style.background;
-                    this.style.background = 'rgba(0, 255, 136, 0.2)';
-                    setTimeout(() => {
-                        this.style.background = originalBg;
-                    }, 300);
+            if (!block.querySelector('.copy-btn')) {
+                block.addEventListener('click', function () {
+                    const code = this.querySelector('code').innerText;
+                    navigator.clipboard.writeText(code).then(() => {
+                        const originalBg = this.style.background;
+                        this.style.background = 'rgba(0, 255, 136, 0.2)';
+                        setTimeout(() => { this.style.background = originalBg; }, 300);
+                    });
                 });
-            });
-            block.title = 'Click to copy';
-            block.style.cursor = 'pointer';
+                block.title = 'Click to copy';
+                block.style.cursor = 'pointer';
+            }
         });
 
         // Intersection Observer for animations
