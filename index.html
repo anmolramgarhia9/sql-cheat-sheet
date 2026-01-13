@@ -253,14 +253,12 @@
                     </div>
                     <p class="description">Combine multiple conditions</p>
                     <div class="code-block">
-                        <pre><code><span class="keyword">SELECT</span> * <span class="keyword">FROM</span> products
-<span class="keyword">WHERE</span> price > 100
-  <span class="keyword">AND</span> category = <span class="string">'Electronics'</span>;
+                        <button class="copy-btn">Copy</button>
+                        <pre><code>SELECT * FROM products WHERE price > 100 AND category = 'Electronics';
 
-<span class="keyword">WHERE</span> status = <span class="string">'active'</span>
-  <span class="keyword">OR</span> status = <span class="string">'pending'</span>;
+SELECT * FROM orders WHERE status = 'active' OR status = 'pending';
 
-<span class="keyword">WHERE NOT</span> deleted;</code></pre>
+SELECT * FROM users WHERE NOT deleted;</code></pre>
                     </div>
                 </div>
 
